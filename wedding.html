@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алексей &amp; Юлия | 18.09.2026</title>
+<meta name="description" content="Свадьба Алексея и Юлии — 18 сентября 2026 года">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --beige: #f5f0e8;
+        --cream: #faf8f3;
+        --gold: #d4af37;
+        --dark-gold: #a88734;
+        --text-dark: #4a4a4a;
+        --white: #ffffff;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        font-family: 'Cormorant Garamond', serif;
+        background: var(--cream);
+        color: var(--text-dark);
+        overflow-x: hidden;
+        line-height: 1.6;
+        overscroll-behavior-y: none;
+    }
+
+    .calligraphy {
+        font-family: 'Great Vibes', cursive;
+        font-weight: 400;
+    }
+
+    section {
+        padding: 100px 20px;
+        position: relative;
+    }
+
+    .section-title {
+        font-family: 'Great Vibes', cursive;
+        font-size: 4em;
+        font-weight: 400;
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--gold);
+    }
+
+    /* Touch optimization */
+    button, a, input, label, .carousel-item {
+        touch-action: manipulation;
+    }
+
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 120px;
+        height: 2px;
+        background: linear-gradient(to right, transparent, var(--gold), transparent);
+        margin: 18px auto 0;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        font-size: 1.3em;
+        color: rgba(74, 74, 74, 0.75);
+        max-width: 700px;
+        margin: 0 auto 60px;
+    }
+
+    /* ===== FLOATING PETALS ===== */
+    .petals {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 9998;
+    }
+
+    .petal {
+        position: absolute;
+        top: -60px;
+        border-radius: 50% 0 50% 50%;
+        opacity: 0;
+        animation-name: petalFall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        filter: drop-shadow(0 2px 4px rgba(255, 182, 193, 0.3));
+    }
+
+    @keyframes petalFall {
+        0% {
+            transform: translateY(0) translateX(0) rotate(0deg);
+            opacity: 0;
+        }
+        6% {
+            opacity: 0.9;
+        }
+        50% {
+            transform: translateY(55vh) translateX(50px) rotate(360deg);
+            opacity: 0.75;
+        }
+        100% {
+            transform: translateY(112vh) translateX(-40px) rotate(720deg);
+            opacity: 0;
+        }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+        height: 100vh;
+        min-height: 600px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .video-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        background: linear-gradient(135deg, var(--beige) 0%, #e8dcc8 100%);
+        transform: scale(1);
+        will-change: transform;
+        transition: none;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, rgba(40, 32, 18, 0.35), rgba(40, 32, 18, 0.55));
+        z-index: 1;
+    }
+
+    /* Bottom gradient for smooth transition on scroll */
+    .hero-gradient-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 0;
+        background: linear-gradient(to top, var(--cream) 0%, transparent 100%);
+        z-index: 3;
+        pointer-events: none;
+        transition: none;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 0 20px;
+        will-change: transform, opacity;
+    }
+
+    .hero-subtitle {
+        font-size: 2.4em;
+        color: var(--cream);
+        margin-bottom: 12px;
+        opacity: 0;
+        animation: fadeInUp 1.2s ease 0.5s forwards;
+    }
+
+    .hero h1 {
+        font-size: 6.5em;
+        color: var(--gold);
+        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+        margin-bottom: 24px;
+        line-height: 1.15;
+    }
+
+    .hero h1 .amp {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-size: 0.7em;
+        color: var(--cream);
+    }
+
+    .hero-date {
+        font-size: 2.6em;
+        color: var(--gold);
+        letter-spacing: 6px;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-date .d {
+        display: inline-block;
+        opacity: 0;
+        animation: writeDate 1.1s ease forwards;
+        animation-delay: var(--d, 0s);
+    }
+
+    .hero-date .sep {
+        color: var(--cream);
+    }
+
+    @keyframes writeDate {
+        0% {
+            opacity: 0;
+            transform: translateY(24px) scale(1.4);
+            filter: blur(5px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ===== INVITATION ===== */
+    .invitation {
+        background: var(--beige);
+        text-align: center;
+    }
+
+    .invitation-calligraphy {
+        font-family: 'Great Vibes', cursive;
+        font-size: 3.6em;
+        font-weight: 400;
+        color: var(--gold);
+        margin-bottom: 30px;
+    }
+
+    .invitation-text {
+        max-width: 760px;
+        margin: 0 auto 70px;
+        font-size: 1.5em;
+        line-height: 1.9;
+    }
+
+    .calendar {
+        max-width: 420px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 22px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        opacity: 0;
+        transform: perspective(900px) rotateX(22deg) translateY(-60px);
+        transition: transform 1s ease, opacity 1s ease;
+    }
+
+    .calendar.visible {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg) translateY(0);
+    }
+
+    .calendar-header {
+        text-align: center;
+        font-size: 1.7em;
+        font-weight: 600;
+        margin-bottom: 24px;
+        color: var(--text-dark);
+    }
+
+    .calendar-header span {
+        color: var(--gold);
+        font-weight: 700;
+    }
+
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+    }
+
+    .calendar-weekday {
+        text-align: center;
+        font-size: 1.05em;
+        font-weight: 600;
+        color: rgba(74, 74, 74, 0.55);
+        padding: 8px 0;
+    }
+
+    .calendar-day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15em;
+        border-radius: 10px;
+        position: relative;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .calendar-day.empty {
+        visibility: hidden;
+    }
+
+    .calendar-day:not(.empty):not(.highlight):hover {
+        background: var(--beige);
+    }
+
+    .calendar-day.highlight {
+        background: var(--gold);
+        color: #fff;
+        font-weight: 700;
+        animation: heartbeat 2.2s ease-in-out infinite;
+    }
+
+    .calendar-day.highlight::after {
+        content: '💗';
+        position: absolute;
+        top: -12px;
+        right: -12px;
+        font-size: 1.4em;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45);
+        }
+        25% {
+            transform: scale(1.07);
+        }
+        50% {
+            transform: scale(1);
+            box-shadow: 0 0 0 14px rgba(212, 175, 55, 0);
+        }
+        75% {
+            transform: scale(1.05);
+        }
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+        background: var(--cream);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .timeline-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('photos/timeline-bg.jpg') center/cover no-repeat;
+        filter: blur(3px);
+        transform: scale(1.05);
+        -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+    }
+
+    .timeline-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(250, 248, 243, 0.68);
+    }
+
+    .timeline .section-title,
+    .timeline .section-subtitle,
+    .timeline-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    .timeline-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .timeline-line {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(to bottom, transparent, var(--gold) 8%, var(--gold) 92%, transparent);
+        transform: translateX(-50%);
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 90px;
+        min-height: 120px;
+        padding-left: calc(50% + 90px);
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .timeline-item.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .timeline-item:nth-child(even) {
+        padding-left: 0;
+        padding-right: calc(50% + 90px);
+        text-align: right;
+    }
+
+    .timeline-photo {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid var(--gold);
+        overflow: hidden;
+        background: var(--beige);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        z-index: 2;
+    }
+
+    .timeline-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .timeline-time {
+        font-size: 1.9em;
+        color: var(--gold);
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .timeline-title {
+        font-size: 1.7em;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--text-dark);
+    }
+
+    .timeline-desc {
+        font-size: 1.2em;
+        line-height: 1.6;
+        color: rgba(74, 74, 74, 0.78);
+    }
+
+    /* ===== LOCATIONS ===== */
+    .locations {
+        background: var(--beige);
+    }
+
+    .locations-grid {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .location-card {
+        background: #fff;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        text-align: center;
+    }
+
+    .location-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.18);
+    }
+
+    .location-card-photo {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .location-card-body {
+        padding: 34px 28px;
+    }
+
+    .location-card-title {
+        font-size: 2.2em;
+        color: var(--text-dark);
+        margin-bottom: 14px;
+    }
+
+    .location-card-text {
+        font-size: 1.2em;
+        line-height: 1.7;
+        color: rgba(74, 74, 74, 0.75);
+        margin-bottom: 26px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 15px 42px;
+        background: var(--gold);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 50px;
+        font-size: 1.15em;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        text-align: center;
+    }
+
+    .btn:hover {
+        background: var(--dark-gold);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    /* ===== CAROUSEL ===== */
+    .carousel-section {
+        background: var(--cream);
+        padding: 100px 0;
+    }
+
+    .carousel {
+        display: flex;
+        gap: 24px;
+        overflow-x: auto;
+        padding: 40px 6vw;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+    }
+
+    .carousel::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .carousel::-webkit-scrollbar-track {
+        background: rgba(212, 175, 55, 0.12);
+        border-radius: 10px;
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+        background: var(--gold);
+        border-radius: 10px;
+    }
+
+    .carousel-item {
+        flex: 0 0 380px;
+        height: 500px;
+        scroll-snap-align: center;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: #fff;
+        border: 3px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .carousel-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .carousel-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .carousel-hint {
+        text-align: center;
+        font-size: 1.15em;
+        color: rgba(74, 74, 74, 0.6);
+        margin-top: 10px;
+    }
+
+    /* ===== HINTS ===== */
+    .hints {
+        background: var(--beige);
+    }
+
+    .hints-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+    }
+
+    .hint-card {
+        background: #fff;
+        padding: 44px 34px;
+        border-radius: 22px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+        border-top: 4px solid var(--gold);
+    }
+
+    .hint-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .hint-icon {
+        font-size: 3.2em;
+        margin-bottom: 20px;
+    }
+
+    .hint-title {
+        font-size: 1.9em;
+        color: var(--gold);
+        margin-bottom: 14px;
+    }
+
+    .hint-text {
+        font-size: 1.2em;
+        line-height: 1.7;
+        color: rgba(74, 74, 74, 0.8);
+    }
+
+    /* ===== COUNTDOWN ===== */
+    .countdown {
+        background: var(--cream);
+        text-align: center;
+    }
+
+    .countdown-timer {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 50px;
+        flex-wrap: wrap;
+    }
+
+    .countdown-item {
+        width: 130px;
+        padding: 30px 10px;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        border-bottom: 4px solid var(--gold);
+    }
+
+    .countdown-value {
+        font-size: 3em;
+        font-weight: 700;
+        color: var(--gold);
+        line-height: 1.1;
+    }
+
+    .countdown-label {
+        font-size: 1.15em;
+        margin-top: 8px;
+        color: rgba(74, 74, 74, 0.7);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .countdown-heart {
+        font-size: 2.4em;
+        margin-top: 50px;
+        animation: heartbeat 2.2s ease-in-out infinite;
+        display: inline-block;
+    }
+
+    /* ===== RSVP ===== */
+    .rsvp {
+        background: var(--beige);
+    }
+
+    .rsvp-form {
+        max-width: 600px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 50px 46px;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 30px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 1.3em;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--text-dark);
+    }
+
+    .form-group input[type="text"] {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 1.2em;
+        border: 1.5px solid #e5dcc9;
+        border-radius: 12px;
+        font-family: inherit;
+        color: var(--text-dark);
+        background: var(--cream);
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-group input[type="text"]:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+    }
+
+    .radio-group,
+    .checkbox-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .radio-group label,
+    .checkbox-group label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.15em;
+        font-weight: 400;
+        cursor: pointer;
+        margin-bottom: 0;
+        line-height: 1.4;
+    }
+
+    .radio-group input[type="radio"],
+    .checkbox-group input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--gold);
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .form-note {
+        font-size: 1.05em;
+        color: rgba(74, 74, 74, 0.6);
+        text-align: center;
+        margin-top: 24px;
+    }
+
+    .form-submit {
+        width: 100%;
+        margin-top: 10px;
+        font-size: 1.25em;
+        padding: 18px 42px;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.92);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        padding: 30px;
+        animation: fadeIn 0.25s ease;
+        cursor: zoom-out;
+    }
+
+    .lightbox img {
+        max-width: 92vw;
+        max-height: 86vh;
+        object-fit: contain;
+        border-radius: 12px;
+        box-shadow: 0 10px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        font-size: 1.8em;
+        line-height: 1;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.3s ease;
+        z-index: 2;
+    }
+
+    .lightbox-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    /* ===== TABLETS (768px) ===== */
+    @media (max-width: 768px) {
+        section {
+            padding: 70px 16px;
+        }
+
+        .section-title {
+            font-size: 2.6em;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1em;
+            margin-bottom: 36px;
+            padding: 0 10px;
+        }
+
+        .hero {
+            min-height: 100svh;
+        }
+
+        .hero h1 {
+            font-size: 3.8em;
+        }
+
+        .hero-date {
+            font-size: 1.7em;
+            letter-spacing: 4px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.6em;
+        }
+
+        .invitation-calligraphy {
+            font-size: 2.4em;
+        }
+
+        .invitation-text {
+            font-size: 1.25em;
+            padding: 0 10px;
+        }
+
+        /* Timeline: left-aligned on tablets */
+        .timeline-line {
+            left: 60px;
+        }
+
+        .timeline-item,
+        .timeline-item:nth-child(even) {
+            padding-left: 140px;
+            padding-right: 0;
+            text-align: left;
+        }
+
+        .timeline-photo {
+            left: 60px;
+            transform: translateX(-50%);
+        }
+
+        /* Locations stack */
+        .locations-grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .location-card-photo {
+            height: 280px;
+        }
+
+        /* Carousel */
+        .carousel-track {
+            gap: 16px;
+            padding: 0 20px;
+        }
+
+        .carousel-item {
+            flex-basis: 300px;
+            height: 400px;
+        }
+
+        /* Countdown */
+        .countdown-timer {
+            gap: 16px;
+        }
+
+        .countdown-item {
+            width: 100px;
+        }
+
+        .countdown-value {
+            font-size: 2.6em;
+        }
+
+        /* Form */
+        .rsvp-form {
+            padding: 30px 20px;
+        }
+
+        /* Hints stack */
+        .hints-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+    }
+
+    /* ===== MOBILE (480px) ===== */
+    @media (max-width: 480px) {
+        section {
+            padding: 50px 14px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 1em;
+            margin-bottom: 28px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: -webkit-fill-available;
+            min-height: 100svh;
+            padding: 0 12px;
+        }
+
+        .hero h1 {
+            font-size: 2.6em;
+            margin-bottom: 16px;
+        }
+
+        .hero-date {
+            font-size: 1.3em;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3em;
+            margin-bottom: 8px;
+        }
+
+        /* Invitation */
+        .invitation-calligraphy {
+            font-size: 1.8em;
+            margin-bottom: 16px;
+        }
+
+        .invitation-text {
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        .calendar {
+            max-width: 100%;
+            padding: 18px 12px;
+            border-radius: 16px;
+            margin: 0 4px;
+        }
+
+        .calendar-header {
+            font-size: 1.3em;
+            margin-bottom: 14px;
+        }
+
+        .calendar-day {
+            font-size: 0.95em;
+            border-radius: 8px;
+        }
+
+        .calendar-weekday {
+            font-size: 0.85em;
+            padding: 4px 0;
+        }
+
+        .calendar-grid {
+            gap: 4px;
+        }
+
+        /* Timeline */
+        .timeline-line {
+            left: 36px;
+        }
+
+        .timeline-photo {
+            left: 36px;
+            width: 70px;
+            height: 70px;
+        }
+
+        .timeline-item,
+        .timeline-item:nth-child(even) {
+            padding-left: 100px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-time {
+            font-size: 1.3em;
+        }
+
+        .timeline-title {
+            font-size: 1.15em;
+            margin-bottom: 4px;
+        }
+
+        .timeline-desc {
+            font-size: 0.95em;
+        }
+
+        /* Locations */
+        .location-card {
+            padding: 24px 16px;
+        }
+
+        .location-card-name {
+            font-size: 1.4em;
+        }
+
+        .location-card-photo {
+            height: 200px;
+        }
+
+        .location-card-btn {
+            padding: 14px 24px;
+            font-size: 0.95em;
+        }
+
+        /* Carousel */
+        .carousel-track {
+            gap: 12px;
+            padding: 0 14px;
+        }
+
+        .carousel-item {
+            flex-basis: 85vw;
+            height: 55vw;
+            min-height: 260px;
+        }
+
+        /* Hints */
+        .hint-card {
+            padding: 24px 16px;
+        }
+
+        .hint-icon {
+            font-size: 2.2em;
+        }
+
+        .hint-title {
+            font-size: 1.3em;
+        }
+
+        .hint-text {
+            font-size: 1em;
+        }
+
+        /* Countdown */
+        .countdown-timer {
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .countdown-item {
+            width: 70px;
+            padding: 16px 6px;
+        }
+
+        .countdown-value {
+            font-size: 1.8em;
+        }
+
+        .countdown-label {
+            font-size: 0.75em;
+        }
+
+        /* Form */
+        .rsvp-form {
+            padding: 24px 16px;
+            border-radius: 16px;
+        }
+
+        .rsvp-form label {
+            font-size: 1em;
+        }
+
+        .rsvp-form input[type="text"] {
+            padding: 14px;
+            font-size: 16px; /* prevents iOS zoom on focus */
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            font-size: 0.95em;
+            padding: 10px 0;
+        }
+
+        .form-submit {
+            padding: 16px;
+            font-size: 1.1em;
+            width: 100%;
+        }
+
+        /* Lightbox */
+        .lightbox-close {
+            width: 44px;
+            height: 44px;
+            top: 12px;
+            right: 12px;
+            font-size: 1.6em;
+        }
+
+        .lightbox-content img {
+            border-radius: 8px;
+            max-height: 70vh;
+        }
+    }
+
+    /* ===== SAFE AREAS (notched phones) ===== */
+    @supports (padding: env(safe-area-inset-bottom)) {
+        .hero {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        section:last-of-type {
+            padding-bottom: calc(50px + env(safe-area-inset-bottom));
+        }
+    }
+
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    /* ===== TOUCH DEVICE — reduce petals ===== */
+    @media (pointer: coarse) {
+        .petal:nth-child(n+6) {
+            display: none;
+        }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+    <video class="video-bg" autoplay muted loop playsinline preload="auto">
+        <source src="photos/video-intro.mp4" type="video/mp4">
+        <source src="photos/video-intro.MOV" type="video/quicktime">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-gradient-bottom" id="heroGradient"></div>
+    <div class="hero-content">
+        <p class="hero-subtitle calligraphy">Приглашаем на нашу свадьбу</p>
+        <h1 class="calligraphy">Алексей <span class="amp">&amp;</span> Юлия</h1>
+        <div class="hero-date" aria-label="18.09.2026">
+            <span class="d" style="--d:0s">1</span>
+            <span class="d" style="--d:0.15s">8</span>
+            <span class="d sep" style="--d:0.3s">.</span>
+            <span class="d" style="--d:0.45s">0</span>
+            <span class="d" style="--d:0.6s">9</span>
+            <span class="d sep" style="--d:0.75s">.</span>
+            <span class="d" style="--d:0.9s">2</span>
+            <span class="d" style="--d:1.05s">0</span>
+            <span class="d" style="--d:1.2s">2</span>
+            <span class="d" style="--d:1.35s">6</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== INVITATION ===== -->
+<section class="invitation" id="invitation">
+    <h2 class="invitation-calligraphy">Дорогие родные и друзья!</h2>
+    <p class="invitation-text">
+        Скоро наступит очень важный для нас день — мы станем семьёй!<br>
+        Будем счастливы, если Вы разделите с нами праздник!
+    </p>
+    <div class="calendar" id="calendar">
+        <div class="calendar-header">Сентябрь <span>2026</span></div>
+        <div class="calendar-grid">
+            <div class="calendar-weekday">Пн</div>
+            <div class="calendar-weekday">Вт</div>
+            <div class="calendar-weekday">Ср</div>
+            <div class="calendar-weekday">Чт</div>
+            <div class="calendar-weekday">Пт</div>
+            <div class="calendar-weekday">Сб</div>
+            <div class="calendar-weekday">Вс</div>
+
+            <div class="calendar-day empty"></div>
+            <div class="calendar-day">1</div>
+            <div class="calendar-day">2</div>
+            <div class="calendar-day">3</div>
+            <div class="calendar-day">4</div>
+            <div class="calendar-day">5</div>
+            <div class="calendar-day">6</div>
+
+            <div class="calendar-day">7</div>
+            <div class="calendar-day">8</div>
+            <div class="calendar-day">9</div>
+            <div class="calendar-day">10</div>
+            <div class="calendar-day">11</div>
+            <div class="calendar-day">12</div>
+            <div class="calendar-day">13</div>
+
+            <div class="calendar-day">14</div>
+            <div class="calendar-day">15</div>
+            <div class="calendar-day">16</div>
+            <div class="calendar-day">17</div>
+            <div class="calendar-day highlight">18</div>
+            <div class="calendar-day">19</div>
+            <div class="calendar-day">20</div>
+
+            <div class="calendar-day">21</div>
+            <div class="calendar-day">22</div>
+            <div class="calendar-day">23</div>
+            <div class="calendar-day">24</div>
+            <div class="calendar-day">25</div>
+            <div class="calendar-day">26</div>
+            <div class="calendar-day">27</div>
+
+            <div class="calendar-day">28</div>
+            <div class="calendar-day">29</div>
+            <div class="calendar-day">30</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="timeline" id="timeline">
+    <div class="timeline-bg"></div>
+    <div class="timeline-overlay"></div>
+
+    <h2 class="section-title">Программа дня</h2>
+    <p class="section-subtitle">Как пройдёт наш самый счастливый день — шаг за шагом</p>
+
+    <div class="timeline-inner">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo">
+                <img src="photos/photo-1.jpg" alt="Фото 1">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-time">9:00</div>
+                <div class="timeline-title">Сбор гостей у жениха</div>
+                <div class="timeline-desc">Встречаемся у дома жениха, чтобы вместе отправиться в этот важный день. Бокал игристого, тёплые объятия и предвкушение самого трогательного события — ваше присутствие делает утро особенным!</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo">
+                <img src="photos/photo-2.jpg" alt="Фото 2">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-time">11:00</div>
+                <div class="timeline-title">Выкуп невесты</div>
+                <div class="timeline-desc">Весёлые испытания, конкурсы и задания от подружек невесты для жениха и его друзей. Будет шумно, ярко и очень смешно! Готовьтесь поддерживать и кричать «Горько!» уже совсем скоро.</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo">
+                <img src="photos/photo-3.jpg" alt="Фото 3">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-time">14:00</div>
+                <div class="timeline-title">Начало церемонии</div>
+                <div class="timeline-desc">Самый волнующий и трогательный момент этого дня. Мы скажем друг другу «Да!» в кругу самых близких людей. Приготовьте тёплые улыбки и слёзы радости — это будет по-настоящему красиво.</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo">
+                <img src="photos/photo-4.jpg" alt="Фото 4">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-time">17:00</div>
+                <div class="timeline-title">Банкет</div>
+                <div class="timeline-desc">Праздничный ужин, душевные тосты, задорные конкурсы и, конечно, бесконечные танцы. В этот вечер мы хотим услышать голос каждого из вас и разделить эту радость за одним большим столом.</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-photo">
+                <img src="photos/photo-5.jpg" alt="Фото 5">
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-time">23:00</div>
+                <div class="timeline-title">Завершение</div>
+                <div class="timeline-desc">Финальный аккорд нашего праздника — прощальный фейерверк эмоций и слова благодарности каждому из вас. Но мы не прощаемся, мы говорим «До новых встреч!». Для самых стойких — возможное продление вечера!</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== LOCATIONS ===== -->
+<section class="locations" id="locations">
+    <h2 class="section-title">Локации</h2>
+    <p class="section-subtitle">Где мы будем ждать вас в этот день</p>
+
+    <div class="locations-grid">
+        <div class="location-card">
+            <img class="location-card-photo" src="photos/zags.jpg" alt="ЗАГС">
+            <div class="location-card-body">
+                <h3 class="location-card-title">💍 ЗАГС</h3>
+                <p class="location-card-text">Торжественная регистрация нашего брака пройдёт здесь. Точный адрес вы найдёте на карте.</p>
+                <a class="btn" href="https://yandex.ru/maps/-/CTCOyBnZ" target="_blank" rel="noopener">Смотреть на карте</a>
+            </div>
+        </div>
+
+        <div class="location-card">
+            <img class="location-card-photo" src="photos/cafe.jpg" alt="Банкет">
+            <div class="location-card-body">
+                <h3 class="location-card-title">🍽️ Банкет</h3>
+                <p class="location-card-text">Празднование продолжится в банкетном зале, где нас ждёт тёплый вечер в кругу близких.</p>
+                <a class="btn" href="https://yandex.ru/maps/-/CTCOBEId" target="_blank" rel="noopener">Смотреть на карте</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CAROUSEL ===== -->
+<section class="carousel-section" id="story">
+    <h2 class="section-title">Наша история</h2>
+    <p class="section-subtitle">Мгновения, которые привели нас к этому дню — нажмите на фото, чтобы рассмотреть ближе</p>
+
+    <div class="carousel">
+        <div class="carousel-item">
+            <img src="photos/photo-1.jpg" alt="Наша история 1">
+        </div>
+        <div class="carousel-item">
+            <img src="photos/photo-2.jpg" alt="Наша история 2">
+        </div>
+        <div class="carousel-item">
+            <img src="photos/photo-3.jpg" alt="Наша история 3">
+        </div>
+        <div class="carousel-item">
+            <img src="photos/photo-4.jpg" alt="Наша история 4">
+        </div>
+        <div class="carousel-item">
+            <img src="photos/photo-5.jpg" alt="Наша история 5">
+        </div>
+         <div class="carousel-item">
+            <img src="photos/photo-6.jpg" alt="Наша история 6">
+        </div>
+         <div class="carousel-item">
+            <img src="photos/photo-7.jpg" alt="Наша история 7">
+        </div>
+         <div class="carousel-item">
+            <img src="photos/photo-8.jpg" alt="Наша история 8">
+        </div>
+    </div>
+    <p class="carousel-hint">→ Листайте в сторону, чтобы увидеть больше ←</p>
+</section>
+
+<!-- ===== HINTS ===== -->
+<section class="hints" id="hints">
+    <h2 class="section-title">Подсказки</h2>
+    <p class="section-subtitle">Мы догадываемся, что после получения приглашения у вас может появиться ряд вопросов, поэтому мы постарались ответить на некоторые.</p>
+
+    <div class="hints-grid">
+
+  <div class="hint-card">
+            <div class="hint-icon">🎉</div>
+            <h3 class="hint-title">Подарки</h3>
+            <p class="hint-text">Ваша улыбка и хорошее
+настроение - главное для нас в этот
+вечер! Если вы захотите сделать нам
+ценный и нужный подарок, мы будем
+очень благодарны за подарок в виде
+конверта, чтобы ваши и наши руки
+были свободны для объятий.</p>
+        </div>
+
+        <div class="hint-card">
+            <div class="hint-icon">👶</div>
+            <h3 class="hint-title">Маленькие гости</h3>
+            <p class="hint-text">Мы очень хотим, чтобы вы по-настоящему отдохнули и повеселились на нашей свадьбе!<br><br>
+            
+            Если все же вам не с кем оставить детей, то будем очень благодарны, если вы оповестите нас заранее о своём желании прийти с детьми, чтобы мы смогли организовать для них комфортные условия.</p>
+        </div>
+
+        <div class="hint-card">
+            <div class="hint-icon">🎉</div>
+            <h3 class="hint-title">Сюрпризы</h3>
+            <p class="hint-text">Мы с радостью примем любые ваши поздравления, а также будем рады активному участию в интерактивах и творческих выступлениях!</p>
+        </div>
+
+
+         <div class="hint-card">
+            <div class="hint-icon">🚌</div>
+            <h3 class="hint-title">Трансфер</h3>
+            <p class="hint-text">Чтобы вы могли полностью расслабиться и не думать о дороге, мы организуем для вас трансфер. Комфортабельный автобус доставит вас от деревень в кафе, а затем благополучно вернет обратно после завершения свадебного вечера. Время и точное место сбора мы укажем в день мероприятия, следите за обновлениями в чате.</p>
+        </div>
+
+
+    </div>
+</section>
+
+<!-- ===== COUNTDOWN ===== -->
+<section class="countdown" id="countdown">
+    <h2 class="section-title">До свадьбы осталось</h2>
+
+    <div class="countdown-timer">
+        <div class="countdown-item">
+            <div class="countdown-value" id="days">00</div>
+            <div class="countdown-label">Дней</div>
+        </div>
+        <div class="countdown-item">
+            <div class="countdown-value" id="hours">00</div>
+            <div class="countdown-label">Часов</div>
+        </div>
+        <div class="countdown-item">
+            <div class="countdown-value" id="minutes">00</div>
+            <div class="countdown-label">Минут</div>
+        </div>
+        <div class="countdown-item">
+            <div class="countdown-value" id="seconds">00</div>
+            <div class="countdown-label">Секунд</div>
+        </div>
+    </div>
+
+    <div class="countdown-heart">💍</div>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section class="rsvp" id="rsvp">
+    <h2 class="section-title">Подтверждение присутствия</h2>
+    <p class="section-subtitle">Пожалуйста, сообщите нам о своём решении</p>
+
+    <form class="rsvp-form" id="rsvpForm"
+          action="thankyou.html"
+          method="GET">
+
+        <div class="form-group">
+            <label for="lastname">Ваша фамилия</label>
+            <input type="text" id="lastname" name="lastname" placeholder="Ваша фамилия" required>
+        </div>
+
+        <div class="form-group">
+            <label for="names">Ваше имя (если Вы придете со своей парой, то укажите оба имени)</label>
+            <input type="text" id="names" name="names" placeholder="Имена гостей" required>
+        </div>
+
+        <div class="form-group">
+            <label>Присутствие</label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="attendance" value="yes" class="attendance-radio" required>
+                    Я (мы) с удовольствием приду (придём)
+                </label>
+                <label>
+                    <input type="radio" name="attendance" value="no" class="attendance-radio" required>
+                    К сожалению, не смогу (сможем) присутствовать
+                </label>
+            </div>
+            <input type="hidden" name="attendance" id="attendanceHidden" value="">
+        </div>
+
+        <div class="form-group">
+            <label>Напитки</label>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="drinks" value="Вино">
+                    Вино
+                </label>
+                <label>
+                    <input type="checkbox" name="drinks" value="Шампанское">
+                    Шампанское
+                </label>
+                <label>
+                    <input type="checkbox" name="drinks" value="Водка">
+                    Водка
+                </label>
+                <label>
+                    <input type="checkbox" name="drinks" value="Виски">
+                    Виски
+                </label>
+                <label>
+                    <input type="checkbox" name="drinks" value="Безалкогольные напитки">
+                    Безалкогольные напитки
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn form-submit">Подтвердить</button>
+    </form>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        initPetals();
+        initScrollAnimations();
+        initHeroScroll();
+        initCountdown();
+        initLightbox();
+        initAttendanceSync();
+        initForm();
+    });
+
+    /* ===== FLOATING PETALS ===== */
+    function initPetals() {
+        var container = document.getElementById('petals');
+        if (!container) return;
+
+        var petalCount = 18;
+        var colors = [
+            'radial-gradient(circle at 35% 35%, #ffffff, rgba(255,182,193,0.75) 55%, rgba(255,182,193,0.15))',
+            'radial-gradient(circle at 35% 35%, #ffffff, rgba(255,220,200,0.8) 55%, rgba(255,220,200,0.15))',
+            'radial-gradient(circle at 35% 35%, #ffffff, rgba(240,215,255,0.7) 55%, rgba(240,215,255,0.15))'
+        ];
+
+        for (var i = 0; i < petalCount; i++) {
+            var p = document.createElement('div');
+            p.className = 'petal';
+            var size = 8 + Math.random() * 16;
+            p.style.width = size + 'px';
+            p.style.height = (size * 1.3) + 'px';
+            p.style.left = (Math.random() * 100) + '%';
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.animationDuration = (8 + Math.random() * 12) + 's';
+            p.style.animationDelay = (Math.random() * 15) + 's';
+            container.appendChild(p);
+        }
+    }
+
+    /* ===== HERO SCROLL EFFECTS ===== */
+    function initHeroScroll() {
+        var video = document.querySelector('.video-bg');
+        var content = document.querySelector('.hero-content');
+        var gradient = document.getElementById('heroGradient');
+        var hero = document.querySelector('.hero');
+        if (!video || !content || !hero) return;
+
+        var ticking = false;
+
+        function onScroll() {
+            if (!ticking) {
+                requestAnimationFrame(function () {
+                    var scrollY = window.pageYOffset;
+                    var heroH = hero.offsetHeight;
+                    var progress = Math.min(scrollY / (heroH * 0.6), 1); // 0→1 over 60% of hero height
+
+                    // Video: scale from 1 → 1.15
+                    var scale = 1 + progress * 0.15;
+                    video.style.transform = 'scale(' + scale + ')';
+
+                    // Gradient bottom: fade in
+                    gradient.style.height = (progress * 40) + '%';
+
+                    // Content: parallax up + fade out
+                    var contentY = progress * -120;
+                    var contentOpacity = 1 - progress * 1.5;
+                    content.style.transform = 'translateY(' + contentY + 'px)';
+                    content.style.opacity = Math.max(contentOpacity, 0);
+
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    /* ===== SCROLL ANIMATIONS (IntersectionObserver) ===== */
+    function initScrollAnimations() {
+        var targets = document.querySelectorAll('.calendar, .timeline-item, .hint-card');
+        if (!('IntersectionObserver' in window)) {
+            targets.forEach(function (t) {
+                t.classList.add('visible');
+            });
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.2,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        targets.forEach(function (t) {
+            observer.observe(t);
+        });
+    }
+
+    /* ===== COUNTDOWN ===== */
+    function initCountdown() {
+        var target = new Date(2026, 8, 18, 0, 0, 0).getTime();
+        var elDays = document.getElementById('days');
+        var elHours = document.getElementById('hours');
+        var elMinutes = document.getElementById('minutes');
+        var elSeconds = document.getElementById('seconds');
+
+        function pad(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function update() {
+            var diff = target - new Date().getTime();
+            if (diff < 0) diff = 0;
+
+            var days = Math.floor(diff / 86400000);
+            var hours = Math.floor((diff % 86400000) / 3600000);
+            var minutes = Math.floor((diff % 3600000) / 60000);
+            var seconds = Math.floor((diff % 60000) / 1000);
+
+            elDays.textContent = pad(days);
+            elHours.textContent = pad(hours);
+            elMinutes.textContent = pad(minutes);
+            elSeconds.textContent = pad(seconds);
+        }
+
+        update();
+        setInterval(update, 1000);
+    }
+
+    /* ===== LIGHTBOX ===== */
+    var escLightboxHandler = null;
+
+    function initLightbox() {
+        document.querySelectorAll('.carousel-item').forEach(function (item) {
+            item.addEventListener('click', function () {
+                var img = item.querySelector('img');
+                if (!img) return;
+                openLightbox(img.src);
+            });
+        });
+    }
+
+    function openLightbox(src) {
+        closeLightbox();
+
+        var overlay = document.createElement('div');
+        overlay.className = 'lightbox';
+
+        var img = document.createElement('img');
+        img.src = src;
+        img.alt = 'Фото из галереи';
+
+        var closeBtn = document.createElement('button');
+        closeBtn.className = 'lightbox-close';
+        closeBtn.setAttribute('aria-label', 'Закрыть');
+        closeBtn.innerHTML = '&times;';
+
+        overlay.appendChild(img);
+        overlay.appendChild(closeBtn);
+        document.body.appendChild(overlay);
+        document.body.style.overflow = 'hidden';
+
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closeLightbox();
+        });
+        closeBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeLightbox();
+        });
+
+        escLightboxHandler = function (e) {
+            if (e.key === 'Escape') closeLightbox();
+        };
+        document.addEventListener('keydown', escLightboxHandler);
+    }
+
+    function closeLightbox() {
+        var overlay = document.querySelector('.lightbox');
+        if (overlay) overlay.remove();
+        document.body.style.overflow = '';
+        if (escLightboxHandler) {
+            document.removeEventListener('keydown', escLightboxHandler);
+            escLightboxHandler = null;
+        }
+    }
+
+    /* ===== RSVP: attendance radio → hidden input ===== */
+    function initAttendanceSync() {
+        var radios = document.querySelectorAll('.attendance-radio');
+        var hidden = document.getElementById('attendanceHidden');
+        if (!hidden) return;
+
+        radios.forEach(function (r) {
+            r.addEventListener('change', function () {
+                if (r.checked) {
+                    hidden.value = r.value;
+                }
+            });
+        });
+    }
+
+    /* ===== RSVP: form submit → Google Sheets + redirect ===== */
+    function initForm() {
+        var form = document.getElementById('rsvpForm');
+        if (!form) return;
+
+        var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0ecsA3ydh7VMYByI4gxI5V_ZdoowbY9lU-lBXHwoKdbGNQW8Wk8OOCCC0kZzapBYq/exec';
+
+        // Create hidden iframe once
+        var iframe = document.createElement('iframe');
+        iframe.name = 'rsvp_iframe';
+        iframe.style.display = 'none';
+        document.body.appendChild(iframe);
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Sync hidden attendance field
+            var hidden = document.getElementById('attendanceHidden');
+            if (hidden) {
+                document.querySelectorAll('.attendance-radio').forEach(function (r) {
+                    if (r.checked) hidden.value = r.value;
+                });
+            }
+
+            // Build URL with params
+            var params = new URLSearchParams();
+            params.append('lastname', form.querySelector('[name=lastname]').value);
+            params.append('names', form.querySelector('[name=names]').value);
+            params.append('attendance', form.querySelector('[name=attendance]:checked') ? form.querySelector('[name=attendance]:checked').value : '');
+            var drinksArr = [];
+            form.querySelectorAll('[name=drinks]:checked').forEach(function (cb) {
+                drinksArr.push(cb.value);
+            });
+            params.append('drinks', drinksArr.join(', '));
+
+            // Submit to iframe (data goes to Google Sheets)
+            var url = SCRIPT_URL + '?' + params.toString();
+
+            // When iframe loads (data saved), redirect to thank you
+            iframe.onload = function () {
+                window.location.href = 'thankyou.html';
+            };
+
+            iframe.src = url;
+        });
+    }
+
+</script>
+
+</body>
+</html>
